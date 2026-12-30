@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape the Sound</title>
+<link rel="stylesheet" href="./plaza/style.css">
+<link rel="stylesheet" href="./plaza/intro.css">
+<header><strong data-ko="◒ 소리를 짓는 광장">◒ Shape the Sound</strong><button id="toggle">Overview</button><button id="home" data-ko="원위치">Home</button><button id="language">한국어</button></header>
+<main>
+<section aria-label="Explore">
+<div id="map">
+<canvas tabindex="0" aria-label="Street view" aria-describedby="guide"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="challenge-overlay" aria-hidden="true" hidden><p id="challenge-objective" hidden></p><p id="challenge-solved" hidden></p><p id="challenge-caption" hidden></p></div>
+<p id="collision" aria-hidden="true" hidden style="position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);z-index:5;max-width:calc(100% - 3rem);width:max-content;margin:0;padding:.55rem .85rem;border-radius:.45rem;background:#173d39;color:#fff;font-weight:600;pointer-events:none"></p>
+<p id="fallback" hidden>Unable to display the street.</p>
+</div>
+<p id="guide"></p></section><details id="inspect"><summary data-ko="살펴보기">Inspect</summary><fieldset id="legend"><legend><span data-ko="빛으로 보는 소리 경로">Light paths</span></legend>
+<label><input type="checkbox" checked><span data-ko="◆ 트램">◆ Tram</span></label>
+<label><input type="checkbox" checked><span data-ko="● 연주자">● Musician</span></label>
+<label><input type="checkbox" checked><span data-ko="▲ 분수">▲ Fountain</span></label>
+</fieldset>
+<p><span data-ko="빛은 청취자로 이동합니다. 위 체크 상자는 표시만 바꿉니다.">Lights follow sound to your position. Filters affect light only.</span></p>
+<aside>
+<h1><span data-ko="카페에 음악을 남겨요">Keep music at the café</span></h1>
+<p><span data-ko="유리벽이 없을 때보다 트램 소리는 6 dB 이상 줄이고 연주 소리는 2 dB 이내로만 줄이거나 더 키우세요.">Compared with no glass at the same instant, cut tram noise by 6 dB or more and lose at most 2 dB of music.</span></p>
+<section id="meter" aria-label="Café A/B">
+<b id="goal"></b><span data-ko="고정 카페 · 같은 시각 유리벽 없을 때 대비">Fixed café · versus no glass now</span><div id="levels"></div>
+</section>
+<div class="row"><button id="reset"><span data-ko="초기화">Reset</span></button><details><summary data-ko="힌트">Hint</summary><button id="example"><span data-ko="성공 예시">Solution</span></button></details></div>
+<button id="barrier" aria-keyshortcuts="B"></button>
+<details id="evidence"><summary data-ko="청취 위치의 임펄스 도착 추정">Estimated impulse arrivals at listener</summary>
+<p data-ko="음원별 경로 에너지 · 가장 강한 도착 기준 · 파형 아님">Path energy by source relative to strongest arrival · not a waveform</p>
+<p id="stats"></p><svg id="plot" viewBox="0 0 320 130" aria-hidden="true"></svg>
+<table><thead><tr><th data-ko="음원">Source</th><th data-ko="경로">Path</th><th>ms</th><th>dB</th><th>Δ dB</th></tr></thead><tbody id="arrivals"></tbody></table></details>
+<fieldset><legend><span data-ko="구조물 선택">Structure</span></legend>
+<div class="row" id="pieces"><button><span data-ko="유리벽">Glass</span></button><button><span data-ko="차양">Canopy</span></button><button><span data-ko="나무벽">Timber</span></button></div>
+<p id="pose"></p>
+<label><span data-ko="광장에서 드래그">Drag to</span><select id="mode"><option data-ko="이동">Move</option><option data-ko="좌우로 회전">Rotate</option></select></label>
+<p><span data-ko="동쪽은 +X, 북쪽은 +Y · 한 번에 0.5 m">East +X · North +Y · 0.5 m steps</span></p>
+<div class="row" id="moves">
+<button id="west"><span data-ko="서">West</span></button><button id="east"><span data-ko="동">East</span></button><button id="north"><span data-ko="북">North</span></button><button id="south"><span data-ko="남">South</span></button>
+</div>
+<div class="row" id="turns"><button id="turn"><span data-ko="반시계 15°">↶ 15°</span></button><button id="back"><span data-ko="시계 15°">↷ 15°</span></button></div>
+</fieldset>
+<fieldset><legend><span data-ko="광장 소리">Street sound</span></legend>
+<div class="row"><button id="play" aria-pressed="false">Play</button><button id="mute" aria-pressed="false"><span data-ko="음소거">Mute</span></button></div>
+<label><span data-ko="음량">Volume</span><input id="volume" type="range" value="35"></label>
+<span id="audioError" role="alert"></span></fieldset>
+<details id="challenge-settings" hidden><summary data-ko="더 보기">More</summary></details>
+<fieldset id="street-effects"><legend><span data-ko="거리 시각 효과">Street effects</span></legend>
+<label><input id="life-motion" type="checkbox" checked><span data-ko="연주와 거리 움직임">Musician and street motion</span></label>
+<small id="life-reduced" hidden data-ko="시스템 동작 줄이기 적용 중">System reduced motion is active</small>
+<label><input id="life-contact" type="checkbox" checked><span data-ko="접지 음영">Contact shading</span></label>
+<label><input id="life-bloom" type="checkbox" checked><span data-ko="가로등 빛 번짐">Lamp bloom</span></label>
+<label><input id="life-clouds" type="checkbox" checked><span data-ko="구름">Clouds</span></label>
+<label><input id="life-haze" type="checkbox" checked><span data-ko="원경 안개">Distance haze</span></label>
+<button id="life-reset" type="button"><span data-ko="시각 효과 기본값">Restore visual defaults</span></button>
+</fieldset>
+</aside></details>
+</main>
+<section id="intro" aria-labelledby="intro-title" hidden>
+<div id="intro-card">
+<h2 id="intro-title" data-ko="소리를 짓는 광장">Shape the Sound</h2>
+<p id="intro-prompt" data-ko="벽을 옮겨 카페에 들리는 소리를 바꿔 보세요.">Move glass, wood and canvas to decide what the café hears.</p>
+<p id="intro-desktop-note">Best on desktop</p>
+<p id="intro-status" role="status" aria-live="polite" aria-atomic="true">Preparing the café and sound…</p>
+<div id="intro-actions"><button type="button" id="intro-start" aria-describedby="intro-prompt intro-status" aria-disabled="true">Start with sound</button><button type="button" id="intro-skip">Skip intro</button></div>
+</div>
+<div id="intro-meter" role="group" aria-label="Calculated sound levels at the café" aria-live="off" hidden>
+<div data-source="0"><span data-name>Tram</span><span role="meter" aria-label="Tram" aria-valuemin="50" aria-valuemax="80"><i></i></span><span data-db></span></div>
+<div data-source="1"><span data-name>Guitar</span><span role="meter" aria-label="Guitar" aria-valuemin="50" aria-valuemax="80"><i></i></span><span data-db></span></div>
+</div>
+<p id="intro-caption" hidden></p>
+</section>
+<div id="audio-recovery"><span id="audio-clock-status" role="status" aria-live="polite" aria-atomic="true"></span><button type="button" hidden id="audio-retry" aria-describedby="audio-clock-status" data-ko="소리 다시 켜기">Retry audio</button></div>
+<div role="status" aria-live="polite" aria-atomic="true" class="sr" id="announce"></div>
+<script type="module" src="./plaza/main.js"></script>
+</html>
