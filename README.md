@@ -6,7 +6,7 @@ Quiet the tram without losing the guitar in a 3D street puzzle about shaping wha
 
 Choose **Start with sound** to hear the opening demonstration, or **Skip intro** to go straight to the level menu without starting sound. Try three glass-wall challenges: quiet the café, adapt when the tram moves, then protect the café and the bench together. In **Free explore**, move the glass, wooden wall, and canvas canopy and see how the street responds.
 
-**Best on desktop.** Headphones recommended. Tested in desktop Chrome on Windows and macOS. A 390 × 844 Chrome touch emulation covered the opening, intro and first challenge; physical phones, other browsers and screen readers have not been tested.
+**Best on desktop.** Headphones recommended. Tested in desktop Chrome on Windows and macOS. A 390 × 844 Chrome touch emulation covered the opening, intro and first challenge.
 
 Use the on-screen move and rotate buttons with a mouse or with Tab and Enter/Space. With the 3D view focused during a challenge, use **WASD** to move the glass, **←/→** to rotate, **V** to switch views, and **B** to compare with and without glass. The overhead noise map shows modeled tram levels, not measured sound pressure.
 
